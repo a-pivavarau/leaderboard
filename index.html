@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title> Company Leader Board 2025</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🏆</text></svg>" />
   <style>
  /* Fluent MDL2 Hybrid Icons font */ 
     @font-face {
@@ -700,7 +701,7 @@ function getFilteredData(yearFilter, quarterFilter, categoryFilter) {
       const totals = { Education: 0, 'University Partnership': 0, 'Public Speaking': 0 };
       acts.forEach(a => { totals[a.cat] += 1; });
       const score = acts.reduce((sum, a) => sum + a.pts, 0);
-      return { ...p, activities: acts, totals, score };
+      return { ...p, activities: acts.slice().sort((a, b) => b.date.localeCompare(a.date)), totals, score };
     })
     .filter(p => p.score > 0)
     .sort((a, b) => b.score - a.score);
