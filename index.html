@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Company Leader Board 2025</title>
+  <style>
+ /* Fluent MDL2 Hybrid Icons font */ 
+    @font-face {
+      font-family: "Fluent MDL2 Hybrid Icons";
+      src: url('fonts/fabric-icons-a13498cf.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      unicode-range: U+E70D-E70E, U+E721, U+E735;
+    }
+    @font-face {
+      font-family: "Fluent MDL2 Hybrid Icons";
+      src: url('fonts/fabric-icons-0-467ee27f.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      unicode-range: U+E76E;
+    }
+    @font-face {
+      font-family: "Fluent MDL2 Hybrid Icons";
+      src: url('fonts/fabric-icons-1-4d521695.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      unicode-range: U+E7BE;
+    }
+    @font-face {
+      font-family: "Fluent MDL2 Hybrid Icons";
+      src: url('fonts/fabric-icons-15-3807251b.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      unicode-range: U+F6E4;
+    }
+
+ /* Icon base class */
+    .root-292, .icon-277, .caretDown-270 {
+      display: inline-block;
+      -webkit-font-smoothing: antialiased;
+      font-style: normal;
+      font-weight: normal;
+      speak: never;
+      font-family: "Fluent MDL2 Hybrid Icons";
+    }
+    .caretDown-270 { font-size: 12px; color: rgb(55,55,55); pointer-events: none; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .leaderboard {
+      background: rgb(248, 250, 252);
+      color: rgb(15, 23, 42);
+      font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .header {
+      align-items: flex-start;
+      display: flex;
+      justify-content: space-between;
+      margin: 0 auto 32px;
+      max-width: 1200px;
+    }
+    .header .headerContent { flex: 1 1 0%; }
+    .header .headerContent h2 {
+      color: rgb(15, 23, 42);
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .header .headerContent p {
+      color: rgb(100, 116, 139);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .filterBar {
+      align-items: center;
+      background: rgb(255, 255, 255);
+      border: 1px solid rgb(226, 232, 240);
+      border-radius: 12px;
+      box-shadow: rgba(0,0,0,.1) 0 1px 3px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      margin: 0 auto 24px;
+      max-width: 1200px;
+      padding: 20px 24px;
+      transition: .2s;
+    }
+    .filterBar:hover { box-shadow: rgba(0,0,0,.05) 0 4px 12px; }
+    .filterBar .filters { display: flex; flex-wrap: wrap; gap: 12px; }
+    .filterBar .search { flex: 1 1 0%; min-width: 250px; }
+
+    .ms-Dropdown-container { display: inline-block; position: relative; }
+    .root-249 { width: 120px; }
+    .root-271 { width: 150px; }
+    .ms-Dropdown-title {
+      background-color: rgb(235, 235, 237);
+      border: 1px solid rgb(55, 55, 55);
+      border-radius: 2px;
+      cursor: pointer;
+      display: block;
+      height: 32px;
+      line-height: 30px;
+      overflow: hidden;
+      padding: 0 28px 0 8px;
+      position: relative;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: inherit;
+      font-size: 14px;
+      color: rgb(0,0,0);
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .ms-Dropdown-title:hover { border-color: rgb(0,0,0); }
+    .ms-Dropdown-title:focus { outline: none; border-color: rgb(41,41,43); box-shadow: 0 0 0 2px rgb(41,41,43); }
+    .caretDownWrapper-252 {
+      position: absolute;
+      right: 8px;
+      top: 3px;
+      height: 32px;
+      line-height: 32px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .ms-SearchBox {
+      align-items: stretch;
+      background-color: rgb(235, 235, 237);
+      border: 1px solid rgb(55, 55, 55);
+      border-radius: 2px;
+      display: flex;
+      flex-flow: row;
+      height: 32px;
+      padding: 1px 0 1px 4px;
+    }
+    .ms-SearchBox:hover { border-color: rgb(0,0,0); }
+    .ms-SearchBox:focus-within { border-color: rgb(41,41,43); box-shadow: 0 0 0 2px rgb(41,41,43); }
+    .ms-SearchBox-iconContainer {
+      align-items: center;
+      color: rgb(41, 41, 43);
+      cursor: text;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      font-size: 16px;
+      justify-content: center;
+      text-align: center;
+      width: 32px;
+    }
+    .ms-SearchBox-field {
+      background-color: transparent;
+      border: none;
+      color: rgb(0,0,0);
+      flex: 1 1 0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: inherit;
+      min-width: 0;
+      outline: none;
+      overflow: hidden;
+      padding: 0 0 0.5px;
+      text-overflow: ellipsis;
+    }
+    .ms-SearchBox-field::placeholder { color: rgb(55,55,55); opacity: 1; }
+
+    .podium {
+      align-items: flex-end;
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin: 0 auto 64px;
+      max-width: 900px;
+      padding: 32px 8px;
+    }
+    .podiumColumn {
+      display: flex;
+      flex: 1 1 0%;
+      flex-direction: column;
+      max-width: 280px;
+    }
+    .podiumColumn.podiumRank1 { order: 2; }
+    .podiumColumn.podiumRank2 { order: 1; }
+    .podiumColumn.podiumRank3 { order: 3; }
+
+    .podiumUser {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 10;
+    }
+    .podiumAvatarContainer { margin-bottom: 12px; position: relative; }
+    .podiumAvatar {
+      align-items: center;
+      background-position: 50% center;
+      background-size: cover;
+      border-radius: 50%;
+      box-shadow: rgba(0,0,0,.15) 0 4px 12px;
+      color: rgb(255,255,255);
+      display: flex;
+      font-weight: 700;
+      justify-content: center;
+    }
+    .podiumRank1 .podiumAvatar {
+      background-color: rgb(134,239,172);
+      border: 4px solid rgb(251,191,36);
+      color: rgb(22,101,52);
+    }
+    .podiumRank2 .podiumAvatar {
+      background-color: rgb(203,213,225);
+      border: 4px solid rgb(255,255,255);
+      color: rgb(30,41,59);
+    }
+    .podiumRank3 .podiumAvatar {
+      background-color: rgb(94,234,212);
+      border: 4px solid rgb(255,255,255);
+      color: rgb(19,78,74);
+    }
+    .podiumAvatar span { font-size: 24px; }
+    .podiumRank1 .podiumAvatar span { font-size: 32px; }
+
+    .podiumRankBadge {
+      align-items: center;
+      border: 4px solid rgb(255,255,255);
+      border-radius: 50%;
+      bottom: -8px;
+      color: rgb(255,255,255);
+      display: flex;
+      font-weight: 700;
+      justify-content: center;
+      position: absolute;
+      right: -4px;
+    }
+    .podiumRank1 .podiumRankBadge { background: rgb(234,179,8); font-size: 18px; width: 36px; height: 36px; }
+    .podiumRank2 .podiumRankBadge { background: rgb(148,163,184); font-size: 14px; width: 28px; height: 28px; }
+    .podiumRank3 .podiumRankBadge { background: rgb(146,64,14); font-size: 14px; width: 28px; height: 28px; }
+
+    .podiumName {
+      color: rgb(15,23,42);
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      text-align: center;
+    }
+    .podiumRank1 .podiumName { font-size: 24px; }
+
+    .podiumRole {
+      color: rgb(100,116,139);
+      font-size: 14px;
+      font-weight: 500;
+      margin: 0 0 8px;
+    }
+    .podiumScore {
+      align-items: center;
+      background: rgb(255,255,255);
+      border: 1px solid rgb(226,232,240);
+      border-radius: 20px;
+      box-shadow: rgba(0,0,0,.05) 0 1px 2px;
+      display: flex;
+      font-size: 18px;
+      font-weight: 700;
+      gap: 6px;
+      padding: 6px 16px;
+    }
+    .podiumRank1 .podiumScore {
+      background: rgb(254,249,195);
+      border-color: rgb(253,224,71);
+      color: rgb(202,138,4);
+      font-size: 20px;
+      padding: 8px 20px;
+    }
+    .podiumRank2 .podiumScore,
+    .podiumRank3 .podiumScore { color: rgb(14,165,233); }
+    .podiumScore i { font-size: 16px; }
+    .podiumRank1 .podiumScore i { font-size: 18px; }
+
+    .podiumBlock {
+      align-items: flex-start;
+      background: linear-gradient(rgb(226,232,240), rgb(203,213,225));
+      border-radius: 12px 12px 0 0;
+      border-top: 2px solid rgb(203,213,225);
+      box-shadow: rgba(0,0,0,.06) 0 2px 4px inset;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 16px;
+      position: relative;
+      width: 100%;
+    }
+    .podiumRank1 .podiumBlock {
+      background: linear-gradient(rgb(254,243,199), rgb(253,230,138));
+      border-top-color: rgb(253,224,71);
+      height: 160px;
+    }
+    .podiumRank2 .podiumBlock { height: 128px; }
+    .podiumRank3 .podiumBlock { height: 96px; }
+
+    .podiumBlockTop {
+      height: 2px;
+      inset: 0 0 auto;
+      position: absolute;
+    }
+    .podiumRank1 .podiumBlockTop { background: rgb(253,224,71); }
+    .podiumRank2 .podiumBlockTop,
+    .podiumRank3 .podiumBlockTop { background: rgb(203,213,225); }
+
+    .podiumRankNumber {
+      color: rgba(148,163,184,.2);
+      font-size: 96px;
+      font-weight: 900;
+      position: relative;
+      user-select: none;
+    }
+    .podiumRank1 .podiumRankNumber { color: rgba(234,179,8,.2); font-size: 112px; }
+    .podiumRank3 .podiumRankNumber { top: -16px; }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    .userRowContainer {
+      background: rgb(255,255,255);
+      border: 1px solid rgb(226,232,240);
+      border-radius: 12px;
+      box-shadow: rgba(0,0,0,.1) 0 1px 3px;
+      overflow: hidden;
+      transition: .2s;
+    }
+    .userRowContainer:hover { box-shadow: rgba(0,0,0,.1) 0 4px 12px; }
+    .userRowContainer.expanded {
+      border-color: rgb(14,165,233);
+      box-shadow: rgba(0,0,0,.1) 0 4px 12px;
+    }
+
+    .row-2 { padding: 20px 24px; }
+
+    .rowMain {
+      align-items: center;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .rowLeft {
+      align-items: center;
+      display: flex;
+      flex: 1 1 0%;
+      gap: 24px;
+    }
+    .rank {
+      color: rgb(148,163,184);
+      font-size: 24px;
+      font-weight: 700;
+      min-width: 32px;
+      text-align: center;
+    }
+    .avatar {
+      align-items: center;
+      background-color: rgb(251,191,36);
+      background-position: 50% center;
+      background-size: cover;
+      border-radius: 50%;
+      color: rgb(255,255,255);
+      display: flex;
+      flex-shrink: 0;
+      font-size: 20px;
+      font-weight: 700;
+      height: 56px;
+      justify-content: center;
+      width: 56px;
+    }
+    .info { display: flex; flex: 1 1 0%; flex-direction: column; gap: 4px; }
+    .name-2 { color: rgb(15,23,42); font-size: 18px; font-weight: 700; margin: 0; }
+    .role { color: rgb(100,116,139); font-size: 14px; }
+
+    .rowRight { align-items: center; display: flex; gap: 24px; }
+    .categoryStats { align-items: center; display: flex; gap: 24px; }
+    .categoryStat { align-items: center; display: flex; flex-direction: column; gap: 4px; }
+    .categoryStatIcon { color: rgb(14,165,233); font-size: 20px; }
+    .categoryStatCount { color: rgb(71,85,105); font-size: 12px; font-weight: 600; }
+
+    .totalSection {
+      align-items: flex-end;
+      border-left: 1px solid rgb(226,232,240);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-left: 24px;
+    }
+    .totalLabel { color: rgb(148,163,184); font-size: 10px; font-weight: 600; letter-spacing: .05em; }
+    .score {
+      align-items: center;
+      color: rgb(14,165,233);
+      display: flex;
+      font-size: 24px;
+      font-weight: 700;
+      gap: 6px;
+    }
+    .score i { font-size: 28px; }
+
+    .expandButton {
+      background: rgb(241,245,249);
+      border: none;
+      border-radius: 50%;
+      color: rgb(14,165,233);
+      cursor: pointer;
+      display: inline-block;
+      position: relative;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      transition: background .2s;
+    }
+    .expandButton:hover { background: rgb(226,232,240); }
+    .expandButton i {
+      font-size: 20px;
+      position: absolute;
+      top: 20px;
+      transform: translate(-50%, -50%);
+    }
+    .userRowContainer.expanded .expandButton { background: rgb(224,242,254); }
+
+    .details {
+      background: rgb(248,250,252);
+      border-top: 1px solid rgb(226,232,240);
+      display: none;
+      padding: 24px;
+    }
+    .userRowContainer.expanded .details { display: block; }
+
+    .detailsTitle {
+      color: rgb(100,116,139);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+    .tableWrapper { overflow-x: auto; }
+    .activityTable { border-collapse: collapse; width: 100%; }
+    .activityTable thead tr { border-bottom: 2px solid rgb(226,232,240); }
+    .activityTable thead th {
+      color: rgb(100,116,139);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      padding: 12px 8px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+    .activityTable thead th:last-child { text-align: right; }
+    .activityTable tbody tr { transition: background-color .2s; }
+    .activityTable tbody tr:hover { background: rgb(241,245,249); }
+    .activityTable tbody td { border-bottom: 1px solid rgb(226,232,240); font-size: 14px; padding: 16px 8px; }
+    .activityTable tbody tr:last-child td { border-bottom: none; }
+    .activityName { color: rgb(30,41,59); font-weight: 600; }
+    .activityDate { color: rgb(100,116,139); }
+    .activityPoints { color: rgb(14,165,233); font-weight: 700; text-align: right; }
+
+    .categoryBadge {
+      align-items: center;
+      border-radius: 12px;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+    }
+    .categoryBadge.categoryDefault              { background: rgb(226,232,240); color: rgb(71,85,105); }
+
+    .emptyState {
+      color: rgb(100,116,139);
+      font-size: 16px;
+      padding: 48px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .leaderboard { padding: 16px; }
+      .header { margin-bottom: 24px; }
+      .header .headerContent h2 { font-size: 24px; }
+      .filterBar { align-items: stretch; flex-direction: column; padding: 16px; }
+      .filterBar .filters { flex-direction: column; width: 100%; }
+      .filterBar .search { min-width: unset; width: 100%; }
+      .podium { align-items: center; flex-direction: column; margin-bottom: 32px; }
+      .podiumColumn { max-width: 100%; width: 100%; }
+      .podiumColumn.podiumRank1,
+      .podiumColumn.podiumRank2,
+      .podiumColumn.podiumRank3 { order: unset; }
+      .podiumRank1 .podiumBlock { height: 140px; }
+      .podiumRank2 .podiumBlock { height: 96px; }
+      .podiumRank3 .podiumBlock { height: 64px; }
+      .row-2 { padding: 16px; }
+      .rowMain { flex-direction: column; gap: 12px; }
+      .rowLeft { gap: 16px; width: 100%; }
+      .rowRight { border-top: 1px solid rgb(226,232,240); justify-content: space-between; padding-top: 12px; width: 100%; }
+      .categoryStats { gap: 16px; }
+      .totalSection { display: none; }
+      .details { padding: 16px; }
+      .ms-Dropdown-container.root-249,
+      .ms-Dropdown-container.root-271 { width: 100%; }
+      .ms-Dropdown-title { width: 100%; }
+    }
+    .activityEmpty { color: rgb(148,163,184); text-align: center; padding: 16px; }
+  </style>
+</head>
+<body>
+<div class="leaderboard">
+
+  <header class="header">
+    <div class="headerContent">
+      <h2>Leaderboard</h2>
+      <p>Top performers based on contributions and activity</p>
+    </div>
+  </header>
+
+  <div class="filterBar">
+    <div class="filters">
+      <div class="ms-Dropdown-container root-249" style="position:relative;">
+        <select id="sel-year" class="ms-Dropdown-title" aria-label="Year">
+          <option value="">All Years</option>
+          <option value="2025">2025</option>
+        </select>
+        <span class="caretDownWrapper-252" aria-hidden="true">
+          <i class="ms-Dropdown-caretDown caretDown-270">&#xE70D;</i>
+        </span>
+      </div>
+      <div class="ms-Dropdown-container root-249" style="position:relative;">
+        <select id="sel-quarter" class="ms-Dropdown-title" aria-label="Quarter">
+          <option value="">All Quarters</option>
+          <option value="Q1">Q1 2025</option>
+          <option value="Q2">Q2 2025</option>
+          <option value="Q3">Q3 2025</option>
+          <option value="Q4">Q4 2025</option>
+        </select>
+        <span class="caretDownWrapper-252" aria-hidden="true">
+          <i class="ms-Dropdown-caretDown caretDown-270">&#xE70D;</i>
+        </span>
+      </div>
+      <div class="ms-Dropdown-container root-271" style="position:relative;">
+        <select id="sel-category" class="ms-Dropdown-title" aria-label="Category">
+          <option value="">All Categories</option>
+          <option value="Education">Education</option>
+          <option value="University Partnership">University Partnership</option>
+          <option value="Public Speaking">Public Speaking</option>
+        </select>
+        <span class="caretDownWrapper-252" aria-hidden="true">
+          <i class="ms-Dropdown-caretDown caretDown-270">&#xE70D;</i>
+        </span>
+      </div>
+    </div>
+    <div class="search">
+      <div class="ms-SearchBox">
+        <div class="ms-SearchBox-iconContainer" aria-hidden="true">
+          <i class="ms-SearchBox-icon icon-277">&#xE721;</i>
+        </div>
+        <input id="inp-search" class="ms-SearchBox-field"
+               placeholder="Search employee..." role="searchbox" autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <div id="podium" class="podium"></div>
+
+  <div id="list" class="list"></div>
+
+</div>
+
+<script>
+const CATEGORIES = {
+  'Education':             { key: 'Education',             badge: 'categoryDefault', icon: '\uE7BE' },
+  'University Partnership':{ key: 'University Partnership', badge: 'categoryDefault', icon: '\uE76E' },
+  'Public Speaking':       { key: 'Public Speaking',       badge: 'categoryDefault', icon: '\uF6E4' }
+};
+
+const participants = [];
+const activitiesRaw = [];
+
+(function generateMockData() {
+  function makePRNG(seed) {
+    let s = seed >>> 0;
+    return function() { s ^= s << 13; s ^= s >> 17; s ^= s << 5; return (s >>> 0) / 0x100000000; };
+  }
+
+  const FIRST_NAMES = ['James','Mary','John','Patricia','Robert','Jennifer','Michael','Linda','William','Barbara','David','Elizabeth','Richard','Susan','Joseph','Jessica','Thomas','Sarah','Charles','Karen','Christopher','Lisa','Daniel','Nancy','Matthew','Betty','Anthony','Margaret','Mark','Sandra','Steven','Ashley','Paul','Kimberly','Andrew','Emily','Joshua','Donna','Kenneth','Michelle','Kevin','Carol','Brian','Amanda','George','Melissa','Timothy','Deborah','Ronald','Stephanie','Edward','Rebecca','Jason','Sharon','Jeffrey','Laura','Ryan','Cynthia','Jacob','Kathleen','Gary','Amy','Nicholas','Angela','Eric','Shirley','Jonathan','Anna','Stephen','Brenda','Justin','Emma','Scott','Nicole','Brandon','Helen','Benjamin','Samantha','Samuel','Katherine','Raymond','Christine','Gregory','Debra','Frank','Rachel','Alexander','Carolyn','Patrick','Janet','Jack','Catherine','Dennis','Maria','Jerry','Heather','Tyler','Julie','Aaron','Joyce','Jose','Victoria','Adam','Kelly','Nathan','Christina','Henry','Ruth','Douglas','Joan','Zachary','Evelyn','Peter','Judith','Kyle','Megan','Walter','Andrea','Ethan','Cheryl','Jeremy','Hannah','Harold','Martha','Carl','Jacqueline','Dylan','Frances','Roger','Gloria','Alan','Teresa','Juan','Ann','Louis','Kathryn','Wayne','Sara','Janice','Philip','Eugene','Beverly','Russell','Theresa','Bobby','Denise','Larry','Pamela','Billy','Virginia','Harry','Diane','Sean','Marilyn','Willie','Jean'];
+  const LAST_NAMES  = ['Smith','Johnson','Williams','Brown','Jones','Garcia','Miller','Davis','Rodriguez','Martinez','Hernandez','Lopez','Gonzalez','Wilson','Anderson','Thomas','Taylor','Moore','Jackson','Martin','Lee','Perez','Thompson','White','Harris','Sanchez','Clark','Ramirez','Lewis','Robinson','Walker','Young','Allen','King','Wright','Scott','Torres','Nguyen','Hill','Flores','Green','Adams','Nelson','Baker','Hall','Rivera','Campbell','Mitchell','Carter','Roberts','Gomez','Phillips','Evans','Turner','Diaz','Parker','Cruz','Edwards','Collins','Reyes','Stewart','Morris','Morales','Murphy','Cook','Rogers','Gutierrez','Ortiz','Morgan','Cooper','Peterson','Bailey','Reed','Kelly','Howard','Ramos','Kim','Cox','Ward','Richardson','Watson','Brooks','Chavez','Wood','James','Bennett','Gray','Mendoza','Ruiz','Hughes','Price','Alvarez','Castillo','Sanders','Patel','Myers','Long','Ross','Foster','Jimenez','Powell','Jenkins','Perry','Russell','Sullivan','Bell','Coleman','Butler','Henderson','Barnes','Gonzales','Fisher','Vasquez','Simmons','Romero','Jordan','Patterson','Alexander'];
+  const ROLES       = ['Senior Developer','Product Manager','Data Scientist','UX Designer','Engineering Manager','Solutions Architect','Cloud Engineer','DevOps Engineer','Security Analyst','ML Engineer','Frontend Developer','Backend Developer','Full Stack Developer','QA Engineer','Business Analyst','Scrum Master','Technical Lead','Platform Engineer','Site Reliability Engineer','AI Engineer','Software Engineer','Program Manager','Technology Advisor','Innovation Lead','Partner Success Manager'];
+  const DEPARTMENTS = ['Azure Business Unit','Modern Work','Security','Data & AI','Digital & App Innovation','Business Applications','Partner Development','Customer Success','Industry Solutions','Commercial Sales','Technical Sales','Strategic Accounts','SMC & Digital Sales','Enterprise Commercial','Public Sector'];
+  const COLORS      = ['#6366f1','#f43f5e','#10b981','#f59e0b','#8b5cf6','#06b6d4','#ec4899','#84cc16','#f97316','#14b8a6','#3b82f6','#ef4444','#22c55e','#eab308','#a855f7','#0ea5e9','#d946ef','#4ade80','#fb923c','#2dd4bf','#60a5fa','#f87171','#34d399','#fbbf24','#c084fc','#38bdf8','#e879f9','#a3e635'];
+  const ACT_NAMES   = {
+    'Education':             ['Azure Fundamentals Certification','Power BI Advanced Workshop','Microsoft 365 Admin Bootcamp','GitHub Copilot for Developers','AI-900 Azure AI Fundamentals','AZ-104 Azure Administrator','SC-900 Security Fundamentals','DP-100 Azure Data Scientist','Azure OpenAI Service Workshop','Fabric Analytics Engineer Associate','Teams Premium Feature Rollout Training','Entra ID Governance Workshop','Kubernetes on Azure Workshop','Zero Trust Architecture Workshop','Microsoft Defender for Cloud Training','Copilot for Microsoft 365 Workshop','Azure Architecture Best Practices','GitHub Actions & Azure DevOps','Accessibility in Microsoft 365','Well-Architected Framework Workshop','AZ-900 Cloud Fundamentals','AZ-305 Solutions Architect Expert','SC-400 Information Protection Admin','PL-300 Power BI Data Analyst','MS-700 Teams Administrator'],
+    'University Partnership':['MIT Guest Lecture Series','Warsaw University Partnership Program','AGH Kraków Co-Innovation Day','Data Science Mentorship Programme','University of Warsaw Research Collab','Academy of Fine Arts Partnership','Politechnika Warszawska Industry Day','SGH Mentorship Cohort','Wrocław Tech University Partnership','Łódź University of Technology Program','Poznań University Internship Program','AGH Cybersecurity Research','Gdańsk University AI Programme','University Research Lab Visit','Student Hackathon Mentorship','University Capstone Project Review','Internship Program Coordination','Faculty Guest Workshop','Industry-Academia Roundtable','Startup Incubator Collaboration','University Career Fair','Joint Research Paper Review','Campus Innovation Challenge'],
+    'Public Speaking':       ['Tech Summit Keynote','DevConf 2025 Talk','Product Summit Presentation','Data & AI Community Meetup','UX Poland Conference Talk','Women in Tech Summit','Cloud Native Warsaw Meetup Talk','Azure Community Day Presenter','Cloud Girls Poland Event','Security Community Webinar','DevOps Days Poland 2025','Cybersecurity Awareness Event','ML & AI Warsaw Community Talk','Internal All-Hands Talk','Engineering Lunch & Learn','Community Podcast Episode','YouTube Tech Talk Recording','Local Meetup Lightning Talk','Panel Discussion Participant','Workshop Facilitator Session','Webinar Host – Microsoft Tech','Customer Success Story Presentation','Conference Workshop Leader','Tech Blog Video Presentation']
+  };
+  const CAT_KEYS = Object.keys(CATEGORIES);
+  const PTS_VALUES = [8, 10, 12, 15, 18, 20, 22, 25];
+
+  function dayToDate(dayOfYear) {
+    const d = new Date(2025, 0, dayOfYear);
+    return d.toISOString().slice(0, 10);
+  }
+
+  participants.push({ id:1, name:'Alexandra Chen', role:'Senior Developer', dept:'Azure Business Unit', initials:'AC', color:'#6366f1' });
+  [
+    { cat:'Education',             name:'AZ-305 Solutions Architect Expert',      date:'2025-01-15', pts:25 },
+    { cat:'Education',             name:'GitHub Copilot for Developers',          date:'2025-02-10', pts:20 },
+    { cat:'Education',             name:'Microsoft 365 Admin Bootcamp',           date:'2025-03-05', pts:20 },
+    { cat:'Education',             name:'Fabric Analytics Engineer Associate',    date:'2025-04-12', pts:20 },
+    { cat:'Education',             name:'Entra ID Governance Workshop',           date:'2025-05-08', pts:15 },
+    { cat:'Education',             name:'Zero Trust Architecture Workshop',       date:'2025-06-20', pts:12 },
+    { cat:'Education',             name:'Accessibility in Microsoft 365',         date:'2025-07-14', pts: 8 },
+    { cat:'University Partnership',name:'MIT Guest Lecture Series',               date:'2025-01-28', pts:25 },
+    { cat:'University Partnership',name:'Warsaw University Partnership Program',  date:'2025-03-18', pts:25 },
+    { cat:'University Partnership',name:'AGH Kraków Co-Innovation Day',           date:'2025-05-22', pts:22 },
+    { cat:'University Partnership',name:'SGH Mentorship Cohort',                  date:'2025-07-10', pts:20 },
+    { cat:'University Partnership',name:'Poznań University Internship Program',   date:'2025-09-05', pts:16 },
+    { cat:'Public Speaking',       name:'Tech Summit Keynote',                    date:'2025-02-14', pts:25 },
+    { cat:'Public Speaking',       name:'DevConf 2025 Talk',                      date:'2025-04-25', pts:22 },
+    { cat:'Public Speaking',       name:'Women in Tech Summit',                   date:'2025-06-08', pts:22 },
+    { cat:'Public Speaking',       name:'Azure Community Day Presenter',          date:'2025-08-15', pts:20 },
+    { cat:'Public Speaking',       name:'DevOps Days Poland 2025',                date:'2025-10-03', pts:16 },
+  ].forEach(e => activitiesRaw.push({ pid:1, ...e }));
+
+  const usedNames = new Set(['Alexandra Chen']);
+
+  for (let i = 2; i <= 210; i++) {
+    const r = makePRNG(i * 1009 + 7);
+    let name;
+    let attempts = 0;
+    do {
+      const fn = FIRST_NAMES[Math.floor(r() * FIRST_NAMES.length)];
+      const ln = LAST_NAMES[Math.floor(r() * LAST_NAMES.length)];
+      name = fn + ' ' + ln;
+      attempts++;
+    } while (usedNames.has(name) && attempts < 20);
+    usedNames.add(name);
+
+    const parts    = name.split(' ');
+    const initials = parts[0][0] + parts[1][0];
+    const role     = ROLES[Math.floor(r() * ROLES.length)];
+    const dept     = DEPARTMENTS[Math.floor(r() * DEPARTMENTS.length)];
+    const color    = COLORS[(i - 1) % COLORS.length];
+
+    participants.push({ id: i, name, role, dept, initials, color });
+
+    const dice = r();
+    const numCats = dice < 0.60 ? 1 : dice < 0.90 ? 2 : 3;
+
+    const cats = [...CAT_KEYS];
+    for (let k = cats.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [cats[k], cats[j]] = [cats[j], cats[k]]; }
+    cats.splice(numCats);
+
+    cats.forEach(cat => {
+      const n       = Math.floor(r() * 4) + 2;
+      const actPool = ACT_NAMES[cat];
+      for (let j = 0; j < n; j++) {
+        const actName   = actPool[Math.floor(r() * actPool.length)];
+        const pts       = PTS_VALUES[Math.floor(r() * PTS_VALUES.length)];
+        const dayOfYear = Math.floor(r() * 300) + 1;
+        activitiesRaw.push({ pid: i, cat, name: actName, date: dayToDate(dayOfYear), pts });
+      }
+    });
+  }
+})();
+
+function getQuarter(dateStr) {
+  const m = parseInt(dateStr.split('-')[1], 10);
+  return m <= 3 ? 'Q1' : m <= 6 ? 'Q2' : m <= 9 ? 'Q3' : 'Q4';
+}
+
+function getFilteredData(yearFilter, quarterFilter, categoryFilter) {
+  const y = yearFilter.trim();
+  const q = quarterFilter.trim().toLowerCase();
+  const c = categoryFilter.trim().toLowerCase();
+
+  const activities = activitiesRaw.filter(a => {
+    if (y && a.date.slice(0, 4) !== y) return false;
+    if (q && getQuarter(a.date).toLowerCase() !== q) return false;
+    if (c && a.cat.toLowerCase() !== c) return false;
+    return true;
+  });
+
+  return participants
+    .map(p => {
+      const acts = activities.filter(a => a.pid === p.id);
+      const totals = { Education: 0, 'University Partnership': 0, 'Public Speaking': 0 };
+      acts.forEach(a => { totals[a.cat] += 1; });
+      const score = acts.reduce((sum, a) => sum + a.pts, 0);
+      return { ...p, activities: acts, totals, score };
+    })
+    .filter(p => p.score > 0)
+    .sort((a, b) => b.score - a.score);
+}
+
+function renderPodium(ranked, searchFilter) {
+  const el = document.getElementById('podium');
+  const top3 = ranked.slice(0, 3);
+  if (top3.length === 0) { el.innerHTML = ''; return; }
+
+  const s = searchFilter.trim().toLowerCase();
+  const rankClass = ['podiumRank1', 'podiumRank2', 'podiumRank3'];
+  const sizes     = [100, 80, 72];
+
+  el.innerHTML = top3.map((p, i) => {
+    const rank = i + 1;
+    const sz   = sizes[i];
+    const hidden = s && !p.name.toLowerCase().includes(s) && !p.role.toLowerCase().includes(s);
+    return `
+      <div class="podiumColumn ${rankClass[i]}"${hidden ? ' style="display:none;"' : ''}>
+        <div class="podiumUser">
+          <div class="podiumAvatarContainer">
+            <div class="podiumAvatar" style="width:${sz}px;height:${sz}px;">
+              <span>${p.initials}</span>
+            </div>
+            <div class="podiumRankBadge">${rank}</div>
+          </div>
+          <h3 class="podiumName">${escHtml(p.name)}</h3>
+          <p class="podiumRole">${escHtml(p.role)} (${escHtml(p.dept)})</p>
+          <div class="podiumScore">
+            <i class="root-292" aria-hidden="true">&#xE735;</i>
+            <span>${p.score}</span>
+          </div>
+        </div>
+        <div class="podiumBlock">
+          <div class="podiumBlockTop"></div>
+          <span class="podiumRankNumber">${rank}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderList(ranked, searchFilter) {
+  const el = document.getElementById('list');
+  const s = searchFilter.trim().toLowerCase();
+
+  if (ranked.length === 0) {
+    el.innerHTML = '<div class="emptyState">No results found</div>';
+    return;
+  }
+
+  el.innerHTML = ranked.map((p, i) => {
+    const rank = i + 1;
+    const hidden = s && !p.name.toLowerCase().includes(s) && !p.role.toLowerCase().includes(s);
+    const cats = Object.keys(CATEGORIES);
+
+    const statsHtml = cats
+      .filter(cat => p.totals[cat] > 0)
+      .map(cat => `
+      <div class="categoryStat" title="${escHtml(cat)}">
+        <i class="categoryStatIcon root-292" aria-hidden="true">${CATEGORIES[cat].icon}</i>
+        <span class="categoryStatCount">${p.totals[cat]}</span>
+      </div>`).join('');
+
+    const rowsHtml = p.activities.map(a => `
+      <tr>
+        <td class="activityName">${escHtml(a.name)}</td>
+        <td><span class="categoryBadge ${CATEGORIES[a.cat].badge}">${escHtml(a.cat)}</span></td>
+        <td class="activityDate">${formatDate(a.date)}</td>
+        <td class="activityPoints">+${a.pts}</td>
+      </tr>`).join('');
+
+    return `
+      <div class="userRowContainer" id="row-${p.id}"${hidden ? ' style="display:none;"' : ''}>
+        <div class="row-2">
+          <div class="rowMain">
+            <div class="rowLeft">
+              <span class="rank">${rank}</span>
+              <div class="avatar" style="background-color:${p.color};">${p.initials}</div>
+              <div class="info">
+                <p class="name-2">${escHtml(p.name)}</p>
+                <span class="role">${escHtml(p.role)} (${escHtml(p.dept)})</span>
+              </div>
+            </div>
+            <div class="rowRight">
+              <div class="categoryStats">${statsHtml}</div>
+              <div class="totalSection">
+                <span class="totalLabel">TOTAL</span>
+                <div class="score">
+                  <i class="root-292" aria-hidden="true">&#xE735;</i>
+                  <span>${p.score}</span>
+                </div>
+              </div>
+              <button class="expandButton" aria-label="Expand details" onclick="toggleRow(${p.id})">
+                <i class="root-292" aria-hidden="true" id="chevron-${p.id}">&#xE70D;</i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="details">
+          <h4 class="detailsTitle">Recent Activity</h4>
+          <div class="tableWrapper">
+            <table class="activityTable">
+              <thead>
+                <tr>
+                  <th>Activity</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Points</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml || '<tr><td colspan="4" class="activityEmpty">No activity for this filter</td></tr>'}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleRow(pid) {
+  const row = document.getElementById('row-' + pid);
+  const chevron = document.getElementById('chevron-' + pid);
+  row.classList.toggle('expanded');
+  chevron.textContent = row.classList.contains('expanded') ? '\uE70E' : '\uE70D';
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function formatDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${String(d).padStart(2,'0')}-${MONTHS[m-1]}-${y}`;
+}
+
+function render() {
+  const year     = document.getElementById('sel-year').value;
+  const quarter  = document.getElementById('sel-quarter').value;
+  const category = document.getElementById('sel-category').value;
+  const search   = document.getElementById('inp-search').value;
+  const ranked   = getFilteredData(year, quarter, category);
+  renderPodium(ranked, search);
+  renderList(ranked, search);
+}
+
+document.getElementById('sel-year').addEventListener('change', render);
+document.getElementById('sel-quarter').addEventListener('change', render);
+document.getElementById('sel-category').addEventListener('change', render);
+document.getElementById('inp-search').addEventListener('input', render);
+
+render();
+</script>
+</body>
+</html>

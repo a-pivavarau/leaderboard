@@ -1,0 +1,118 @@
+/* Custom styles supplementing Tailwind */
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1f2937; }
+::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+/* Tree node toggle */
+.tree-row { transition: background-color 0.1s; }
+.tree-children { border-left: 1px solid #374151; margin-left: 6px; padding-left: 2px; }
+
+/* Tag badge */
+.tag-badge {
+  display: inline-block;
+  background: #374151;
+  color: #c084fc;
+  font-family: monospace;
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid #4b5563;
+}
+
+/* Tab active */
+.tab-active {
+  color: #60a5fa;
+  border-bottom: 2px solid #60a5fa;
+  font-weight: 600;
+}
+
+/* Loader overlay */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#loader.hidden { display: none; }
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #374151;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Drop zone hover */
+#drop-zone:hover {
+  border-color: #3b82f6;
+  background-color: rgba(55, 65, 81, 0.5);
+}
+
+/* iframe */
+#preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+
+/* Selected item */
+.selected-item {
+  transition: border-color 0.15s;
+}
+
+/* Mode select */
+.mode-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Toggle switch */
+.toggle-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.toggle-label input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.toggle-slider {
+  width: 36px;
+  height: 20px;
+  background: #374151;
+  border-radius: 10px;
+  position: relative;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.2s;
+}
+
+.toggle-label input:checked ~ .toggle-slider { background: #3b82f6; }
+.toggle-label input:checked ~ .toggle-slider::before { transform: translateX(16px); }
+
+/* Responsive: ensure left column doesn't shrink below 280px */
+#left-panel { min-width: 260px; max-width: 400px; }

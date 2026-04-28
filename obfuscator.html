@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MHTML Obfuscator</title>
+
+    <!-- ══ SECURITY HEADERS ══ -->
+    <!-- Block all external network requests from this page -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none';" />
+    <!-- Never send Referer header to any destination -->
+    <meta name="referrer" content="no-referrer" />
+
+    <script src="js/tailwind.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: {} }
+        }
+    </script>
+</head>
+<body class="dark bg-gray-900 text-gray-100 h-full flex flex-col" style="min-height:100vh;">
+
+<!-- ══════════════════════ LOADER ══════════════════════ -->
+<div id="loader" class="hidden">
+    <div class="spinner mb-4"></div>
+    <p class="text-gray-300 text-sm">Parsing MHTML file…</p>
+</div>
+
+<!-- ══════════════════════ UPLOAD SCREEN ══════════════════════ -->
+<div id="upload-screen" class="flex-1 flex flex-col items-center justify-center p-8">
+    <div class="mb-8 text-center">
+        <div class="flex items-center justify-center mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-blue-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <h1 class="text-3xl font-bold text-white">MHTML Obfuscator</h1>
+        </div>
+        <p class="text-gray-400 max-w-md">
+            Upload an <span class="text-blue-400 font-mono">.mhtml</span> or <span class="text-blue-400 font-mono">.mht</span> file.
+            Select elements to obfuscate and download the ready template.
+        </p>
+    </div>
+
+    <div id="drop-zone"
+         class="w-full max-w-xl border-2 border-dashed border-gray-600 rounded-2xl p-12 flex flex-col items-center gap-4 cursor-pointer transition-all duration-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+        <div class="text-center">
+            <p class="text-lg text-gray-300 font-medium">Drop file here</p>
+            <p class="text-sm text-gray-500 mt-1">or click to select a file</p>
+        </div>
+        <span class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-lg transition-colors">
+      Select .mhtml file
+    </span>
+        <p class="text-xs text-gray-600">Supported formats: .mhtml, .mht</p>
+    </div>
+
+    <input type="file" id="file-input" accept=".mhtml,.mht,.html,.htm" class="hidden" />
+
+    <div class="mt-8 grid grid-cols-3 gap-4 text-center text-sm max-w-xl w-full">
+        <div class="bg-gray-800 rounded-xl p-4">
+            <div class="text-blue-400 text-2xl mb-1">①</div>
+            <p class="text-gray-300 font-medium">Upload</p>
+            <p class="text-gray-500 text-xs mt-1">MHTML page file</p>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4">
+            <div class="text-blue-400 text-2xl mb-1">②</div>
+            <p class="text-gray-300 font-medium">Select</p>
+            <p class="text-gray-500 text-xs mt-1">Elements to obfuscate</p>
+        </div>
+        <div class="bg-gray-800 rounded-xl p-4">
+            <div class="text-blue-400 text-2xl mb-1">③</div>
+            <p class="text-gray-300 font-medium">Export</p>
+            <p class="text-gray-500 text-xs mt-1">Ready HTML template</p>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════ APP SCREEN ══════════════════════ -->
+<div id="app-screen" class="hidden flex flex-col flex-1" style="height:100vh;">
+
+    <header class="flex items-center gap-3 px-4 py-2 bg-gray-800 border-b border-gray-700 flex-shrink-0">
+        <button id="btn-new-file" title="Load another file"
+                class="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+            </svg>
+        </button>
+
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <span id="page-title" class="text-sm text-gray-300 truncate flex-1 font-mono"></span>
+
+        <div class="flex items-center gap-2 text-xs text-gray-400 flex-shrink-0">
+            <span>Mode:</span>
+            <select id="global-mode" class="bg-gray-700 border border-gray-600 text-gray-200 text-xs rounded px-2 py-1">
+                <option value="lorem">Lorem Ipsum</option>
+                <option value="firstname">First Name</option>
+                <option value="lastname">Last Name</option>
+                <option value="fullname">Full Name</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="number">Number</option>
+                <option value="date">Date</option>
+                <option value="image">Images</option>
+                <option value="link">Links</option>
+                <option value="all">All</option>
+            </select>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-gray-400 flex-shrink-0 ml-2">
+            <span>Original</span>
+            <label class="toggle-label">
+                <input type="checkbox" id="preview-toggle" />
+                <span class="toggle-slider"></span>
+            </label>
+            <span>Obfuscated</span>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0 ml-2">
+            <button id="btn-clear-all"
+                    class="flex items-center gap-1 text-xs text-gray-400 hover:text-red-400 px-2 py-1 rounded hover:bg-gray-700 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+                Clear
+            </button>
+
+            <button id="btn-copy"
+                    class="flex items-center gap-1 text-xs text-gray-300 hover:text-white px-3 py-1.5 bg-gray-700 hover:bg-gray-600 rounded-lg border border-gray-600 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copy
+            </button>
+
+            <button id="btn-export"
+                    class="flex items-center gap-1 text-xs text-white px-3 py-1.5 bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors font-medium">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Download HTML
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <div id="left-panel" class="flex flex-col bg-gray-800 border-r border-gray-700 w-72 flex-shrink-0 resize-x overflow-auto">
+            <div class="flex border-b border-gray-700 flex-shrink-0">
+                <button id="tab-tree"
+                        class="tab-active flex-1 text-xs font-medium px-3 py-2.5 text-center hover:text-white transition-colors">
+                    DOM Tree
+                </button>
+                <button id="tab-selected"
+                        class="flex-1 text-xs font-medium px-3 py-2.5 text-center text-gray-400 hover:text-white transition-colors relative">
+                    Selected
+                    <span id="selected-count"
+                          class="hidden ml-1 bg-red-500 text-white text-xs rounded-full w-4 h-4 inline-flex items-center justify-center">0</span>
+                </button>
+            </div>
+
+            <div id="panel-tree" class="flex-1 overflow-y-auto p-2">
+                <div id="dom-tree" class="font-mono text-xs leading-5"></div>
+            </div>
+            <div id="panel-selected" class="hidden flex-1 overflow-y-auto p-2">
+                <div id="selected-list" class="text-xs"></div>
+            </div>
+            <div class="border-t border-gray-700 flex-shrink-0">
+                <button id="btn-global-toggle"
+                        class="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-gray-400 hover:text-white hover:bg-gray-750 transition-colors select-none">
+          <span class="flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            Global rules
+          </span>
+                    <svg id="global-chevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+
+                <div id="global-rules-panel" class="px-3 pb-3 space-y-3">
+                    <label class="flex items-start gap-2 cursor-pointer group">
+                        <input type="checkbox" id="chk-strip-links"
+                               class="mt-0.5 flex-shrink-0 w-3.5 h-3.5 accent-blue-500 cursor-pointer" />
+                        <span class="text-xs text-gray-300 group-hover:text-white leading-tight">
+              Remove all external links and navigation<br/>
+              <span class="text-gray-500">(href, action, onclick, meta refresh…)</span>
+            </span>
+                    </label>
+                    <div>
+                        <div class="text-xs text-gray-400 mb-1 font-medium">Keywords to replace</div>
+                        <textarea id="txt-keywords" rows="4"
+                                  placeholder="Enter words — one per line&#10;Smith&#10;manager@company.ru&#10;+1 999 000-0000"
+                                  class="w-full bg-gray-900 border border-gray-600 rounded text-xs text-gray-200 px-2 py-1.5 placeholder-gray-600 focus:outline-none focus:border-blue-500 resize-none font-mono leading-relaxed"></textarea>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <span class="text-xs text-gray-500 flex-shrink-0">Replace with:</span>
+                            <input id="txt-replacement" type="text" value="***"
+                                   class="flex-1 bg-gray-900 border border-gray-600 rounded text-xs text-gray-200 px-2 py-1 font-mono focus:outline-none focus:border-blue-500" />
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div><!-- /left-panel -->
+        <div id="resize-handle" class="w-1 bg-gray-700 hover:bg-blue-500 cursor-col-resize transition-colors flex-shrink-0"></div>
+        <div class="flex-1 flex flex-col overflow-hidden bg-white relative">
+            <iframe id="preview-iframe"
+                    sandbox="allow-scripts"
+                    referrerpolicy="no-referrer"
+                    class="flex-1 w-full border-0"></iframe>
+        </div>
+    </div>
+
+    <div class="flex items-center px-4 py-1 bg-gray-800 border-t border-gray-700 text-xs text-gray-500 flex-shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 mr-1.5 text-blue-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span id="status-bar">Load a file to get started</span>
+    </div>
+</div>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script src="js/mhtml-parser.js"></script>
+<script src="js/iframe-bridge.js"></script>
+<script src="js/dom-inspector.js"></script>
+<script src="js/obfuscator.js"></script>
+<script src="js/class-normalizer.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/app.js"></script>
+
+<!-- Resize handle logic -->
+<script>
+    (function() {
+        const handle = document.getElementById('resize-handle');
+        const panel = document.getElementById('left-panel');
+        let dragging = false, startX = 0, startW = 0;
+
+        handle.addEventListener('mousedown', (e) => {
+            dragging = true;
+            startX = e.clientX;
+            startW = panel.offsetWidth;
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+        });
+        document.addEventListener('mousemove', (e) => {
+            if (!dragging) return;
+            const w = Math.max(220, Math.min(600, startW + e.clientX - startX));
+            panel.style.width = w + 'px';
+        });
+        document.addEventListener('mouseup', () => {
+            if (dragging) { dragging = false; document.body.style.cursor = ''; document.body.style.userSelect = ''; }
+        });
+    })();
+</script>
+
+<!-- Global rules collapse toggle -->
+<script>
+    (function() {
+        const btn = document.getElementById('btn-global-toggle');
+        const panel = document.getElementById('global-rules-panel');
+        const chevron = document.getElementById('global-chevron');
+        btn.addEventListener('click', () => {
+            const collapsed = panel.classList.toggle('hidden');
+            chevron.style.transform = collapsed ? 'rotate(-90deg)' : '';
+        });
+    })();
+</script>
+
+</body>
+</html>
